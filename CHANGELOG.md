@@ -4,6 +4,16 @@ Todas as mudanças relevantes do FinFlow. O formato segue o [Keep a Changelog](h
 
 ## [Não lançado]
 
+## [0.6.1] — 2026-12-05
+
+### Correções
+
+- **Dois cliques no executável no Windows**: aberto pelo Explorer, o FinFlow mostrava "This is a command line tool. You need to open cmd.exe and run it from there." e fechava em 5 segundos (aviso automático da biblioteca de linha de comando). O modo duplo clique agora sobe o servidor e abre o navegador normalmente.
+
+### Novidades
+
+- Um `.env` ao lado do `finflow`/`finflow.exe` também é lido (antes, só o do diretório atual). Com `FINFLOW_DB_PATH=finflow.db` nele, o banco fica na mesma pasta do programa.
+
 ## [0.6.0] — 2026-11-28
 
 **Versão incompatível com a 0.5.0 no assistente** (MINOR pré-1.0). Por decisão de produto, o assistente passa a usar **só a API do Claude com a chave do próprio usuário**; sem chave, o recurso fica desativado ([docs/local-agent-contract.md](docs/local-agent-contract.md)).
@@ -108,7 +118,8 @@ Primeira versão distribuída como binário único, gratuito e de código aberto
 
 - API NestJS, CLI Node e servidor MCP em Node substituídos pelo binário Go.
 
-[Não lançado]: https://github.com/danielharrisonlf/finflow/compare/v0.6.0...HEAD
+[Não lançado]: https://github.com/danielharrisonlf/finflow/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.6.1
 [0.6.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.6.0
 [0.5.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.5.0
 [0.4.0]: https://github.com/danielharrisonlf/finflow/releases/tag/v0.4.0
