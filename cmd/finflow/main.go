@@ -17,6 +17,8 @@ import (
 
 	"finflow/internal/cli"
 	"finflow/internal/config"
+
+	"github.com/spf13/cobra"
 )
 
 // version é preenchida no build de release: -ldflags "-X main.version=v0.2.0".
@@ -46,6 +48,7 @@ const portFallbacks = 20
 // outro programa, usa a próxima livre. Erros vão para um log e, no Windows, para uma caixa
 // de diálogo — a janela do console pode fechar ou nem estar visível.
 func runDesktop() int {
+	allowExplorerLaunch()
 	logw, logPath := openDesktopLog()
 	if logw != nil {
 		defer logw.Close()
@@ -91,6 +94,13 @@ func runDesktop() int {
 		return desktopFail(stderr, &errBuf, logPath, "")
 	}
 	return code
+}
+
+// allowExplorerLaunch desliga o "mousetrap" do Cobra. No Windows, quando o processo é aberto pelo
+// Explorer (dois cliques), o Cobra imprime "This is a command line tool. You need to open cmd.exe…"
+// e encerra em 5 s — exatamente o modo duplo clique, que sobe o servidor e abre o navegador.
+func allowExplorerLaunch() {
+	cobra.MousetrapHelpText = ""
 }
 
 // choosePort devolve a porta a usar e se já existe um FinFlow nela. Uma porta conta como

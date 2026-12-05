@@ -6,6 +6,8 @@ import (
 	"net/http/httptest"
 	"strconv"
 	"testing"
+
+	"github.com/spf13/cobra"
 )
 
 func portOf(t *testing.T, srv *httptest.Server) int {
@@ -67,5 +69,16 @@ func TestIsFinFlowRejectsUnrelatedJSON(t *testing.T) {
 	defer srv.Close()
 	if isFinFlow(srv.URL) {
 		t.Fatal("um JSON qualquer não identifica o FinFlow")
+	}
+}
+
+func TestDesktopModeDisablesCobraMousetrap(t *testing.T) {
+	// Aberto pelo Explorer, o Cobra encerraria o duplo clique com "This is a command line tool".
+	saved := cobra.MousetrapHelpText
+	t.Cleanup(func() { cobra.MousetrapHelpText = saved })
+	cobra.MousetrapHelpText = "This is a command line tool."
+	allowExplorerLaunch()
+	if cobra.MousetrapHelpText != "" {
+		t.Fatalf("MousetrapHelpText = %q; o modo duplo clique precisa desligá-lo", cobra.MousetrapHelpText)
 	}
 }
