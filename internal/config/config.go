@@ -18,6 +18,11 @@ var dotEnv struct {
 // LoadDotEnv carrega variáveis de um arquivo .env (sem sobrescrever variáveis já definidas no ambiente).
 func LoadDotEnv() {
 	candidates := []string{".env"}
+	// Aberto pelo Explorer (dois cliques), o diretório atual não é o do executável: um .env deixado
+	// ao lado do finflow(.exe) também vale, para instalações "portáteis" numa pasta só.
+	if exe, err := os.Executable(); err == nil {
+		candidates = append(candidates, filepath.Join(filepath.Dir(exe), ".env"))
+	}
 	if cwd, err := os.Getwd(); err == nil {
 		dir := cwd
 		for range 4 {
